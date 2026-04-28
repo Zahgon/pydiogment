@@ -15,15 +15,7 @@ def butter_lowpass(cutoff, fs, order=5):
         fs     (float) : the sampling rate.
         order    (int) : order of the filter, by default defined to 5.
     """
-    # calculate the Nyquist frequency
-    nyq = 0.5 * fs
-
-    # design filter
-    low = cutoff / nyq
-    b, a = butter(order, low, btype='low', analog=False)
-
-    # returns the filter coefficients: numerator and denominator
-    return b, a
+    pass
 
 
 def butter_highpass(cutoff, fs, order=5):
@@ -35,15 +27,7 @@ def butter_highpass(cutoff, fs, order=5):
         fs     (float) : the sampling rate.
         order    (int) : order of the filter, by default defined to 5.
     """
-    # calculate the Nyquist frequency
-    nyq = 0.5 * fs
-
-    # design filter
-    high = cutoff / nyq
-    b, a = butter(order, high, btype='high', analog=False)
-
-    # returns the filter coefficients: numerator and denominator
-    return b, a
+    pass
 
 
 def butter_bandpass(low_cut, high_cut, fs, order=5):
@@ -56,16 +40,7 @@ def butter_bandpass(low_cut, high_cut, fs, order=5):
         fs       (float) : the sampling rate.
         order      (int) : order of the filter, by default defined to 5.
     """
-    # calculate the Nyquist frequency
-    nyq = 0.5 * fs
-
-    # design filter
-    low = low_cut / nyq
-    high = high_cut / nyq
-    b, a = butter(order, [low, high], btype='band')
-
-    # returns the filter coefficients: numerator and denominator
-    return b, a
+    pass
 
 
 def butter_filter(sig, fs, ftype="low", low_cut=50, high_cut=2000, order=5):
@@ -83,10 +58,4 @@ def butter_filter(sig, fs, ftype="low", low_cut=50, high_cut=2000, order=5):
     Returns:
         array of the filtered signal.
     """
-    if   ftype == "band" : b, a = butter_bandpass(low_cut, high_cut, fs, order)
-    elif ftype == "high" : b, a = butter_highpass(high_cut, fs, order)
-    else                 : b, a = butter_lowpass(low_cut,  fs, order)
-
-    # filter signal
-    y = lfilter(b, a, sig)
-    return y
+    pass

@@ -15,12 +15,7 @@ def read_file(filename):
     Returns:
         tuple of sampling rate and audio data.
     """
-    fs, sig = read(filename=filename)
-    if (sig.ndim == 1):
-        samples = sig
-    else:
-        samples = sig[:, 0]
-    return fs, samples
+    pass
 
 
 def write_file(output_file_path, input_file_name, name_attribute, sig, fs):
@@ -37,8 +32,4 @@ def write_file(output_file_path, input_file_name, name_attribute, sig, fs):
     Returns:
         tuple of sampling rate and audio data.
     """
-    # set-up the output file name
-    fname = os.path.basename(input_file_name).split(".wav")[0] + name_attribute
-    fpath = os.path.join(output_file_path, fname)
-    write(filename=fpath, rate=fs, data=sig)
-    print("Writing data to " + fpath + ".")
+    pass
